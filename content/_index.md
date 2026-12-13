@@ -1,6 +1,33 @@
 ---
-featured_image: logo.png
+banner:
+  title: Melanie Weissl
+  content: melanie.weissl@carameli-arts.com
+  image: /images/HeaderNew.jpg
+  roles:
+    - character designer
+    - concept artist
+    - illustration
+    - graphic design
+  button_primary:
+    enable: true
+    label: Connect With Me
+    link: /about
+  button_secondary:
+    enable: true
+    label: See My Work
+    link: /portfolio
+# featured_image: logo.png
+
+recent_works:
+  enable: true
+  title: Recent Projects
+  description: Some examples of past projects and commissions.
+  dir: highlights
+  cols: 4      # max columns on large screens, 2-6
+  gap: true    # false = images sit flush together
 ---
+
+
 
 ![Welcome Header](Welcome.png)
 

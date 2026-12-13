@@ -102,9 +102,6 @@ params:
         lazy: true
   logo: "images/logo.png"
   footer:
-    logo: "images/logo-footer.png"
-    title: "We help brands"
-    description: "develop design solutions produce valuable cultural content create fresh brand experience"
     back_to_top: "Back to top"
 
   

@@ -30,43 +30,45 @@ menu:
       name: about
       url: /about/
       weight: 50
-  footer_01: 
+  footer_01:
     - name: "Contact Info" # This acts as the section title
       title: true     # Flag to identify this as a section title
       weight: 0       # Lower weight to appear first
-    - name: "713 Elmwood St. Prior Lake, MN 55372"
-      url: "https://www.google.com/maps?q=713+Elmwood+St,+Prior+Lake,+MN+55372"
+    - name: "Carnerigasse 34, 8010 Graz, Austria"
       weight: 1
-# Sitemap section
+    - name: "melanie.weissl@carameli-arts.com"
+      url: "mailto:melanie.weissl@carameli-arts.com"
+      weight: 2
   footer_02:
     - name: "Sitemap" # This acts as the section title
       title: true      # Flag to identify this as a section title
       weight: 0        # Lower weight to appear first
 
-    - name: "Elements"
-      url: "/elements"
+    - name: "Portfolio"
+      url: "/portfolio/"
       weight: 1
 
-    - name: "Projects"
-      url: "/projects"
+    - name: "Sketches"
+      url: "/sketches/"
       weight: 2
 
-    - name: "Blog"
-      url: "/blog"
+    - name: "About"
+      url: "/about/"
       weight: 3
 
-    - name: "Contact"
-      url: "/contact"
+    - name: "Imprint"
+      url: "/imprint/"
       weight: 4
 
 params:
+  copyright: "© 2026 Melanie Weissl - Carameli Arts"
   meta:
     favicon: false
   socialIcons:
     instagram: "https://www.instagram.com/carameli_arts/"
     email: "mailto:melanie.weissl@carameli-arts.com"
     kofi: "https://ko-fi.com/carameliarts"
-    x: "https://twitter.com/Carameli_arts"
+    x: "https://x.com/Carameli_arts"
   plugins:
     css:
       - link: "plugins/swiper/swiper-bundle.css"

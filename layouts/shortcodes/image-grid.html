@@ -10,6 +10,9 @@
     title       (optional) section heading
     description (optional) text under the heading
     cols        (optional) max columns on large screens, 2-6, default 4
+    layout      (optional) "masonry" = original aspect ratios, packed in
+                columns; default "grid" (square crops). cols/gap apply to both
+    gap         (optional) "false" = tiles sit flush together, default "true"
 
   Note: the homepage (content/_index.md) is rendered by
   themes/roxo-hugo/layouts/home.html, which never outputs .Content — a
@@ -24,4 +27,7 @@
   "Title" (.Get "title")
   "Description" (.Get "description")
   "Cols" (.Get "cols")
+  "Gap" (.Get "gap")
+  "Layout" (.Get "layout")
+  "Nested" true
 ) }}

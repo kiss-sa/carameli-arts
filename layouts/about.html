@@ -1,0 +1,43 @@
+{{/*
+  Override of themes/roxo-hugo/layouts/about.html.
+
+  The theme's version never outputs .Content — it only renders front matter
+  fields (description, expertise_title/expertise_sectors, clients, team) —
+  so anything written in content/about.md's body was silently dropped.
+
+  This version shows the page title, the optional `image` (beside the text
+  on large screens, stacked above it on small ones) and the markdown body.
+*/}}
+{{ define "main" }}
+  <section class="section pt-46">
+    <div class="container">
+      <h1 class="mb-10 font-medium tracking-wider h2">{{ .Title }}</h1>
+
+      <div class="flex max-lg:flex-col gap-10 lg:gap-14 items-start">
+        {{/* `image` is a path under assets/ (leading slash optional).
+             Loaded directly rather than via the theme's "image" partial,
+             whose fileExists check doesn't find files in this project's
+             assets/ and silently renders nothing. */}}
+        {{ with .Params.image }}
+          {{ with resources.Get (strings.TrimPrefix "/" .) }}
+            {{ $img := .Resize "800x webp q85" }}
+            <div class="w-full max-w-xs mx-auto lg:mx-0 lg:w-1/3 lg:max-w-sm shrink-0">
+              <img
+                src="{{ $img.RelPermalink }}"
+                width="{{ $img.Width }}"
+                height="{{ $img.Height }}"
+                alt="{{ $.Title }}"
+                class="block w-full h-auto rounded-lg shadow-lg" />
+            </div>
+          {{ else }}
+            {{ warnf "about layout: image %q not found under assets/" . }}
+          {{ end }}
+        {{ end }}
+
+        <div class="content min-w-0 flex-1">
+          {{ .Content }}
+        </div>
+      </div>
+    </div>
+  </section>
+{{ end }}

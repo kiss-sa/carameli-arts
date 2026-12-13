@@ -3,21 +3,21 @@
   {{ with .Params.banner }}
     {{ $bannerImage := resources.Get (strings.TrimPrefix "/" .image) }}
     <section
-      class="min-h-screen flex items-center bg-center bg-no-repeat bg-cover"
+      class="hero-banner min-h-screen flex items-center bg-center bg-no-repeat bg-cover relative"
       {{ with $bannerImage }}
         style="background-image: url('{{ .RelPermalink }}');"
       {{ end }}>
       <div class="container">
-        <div class="row justify-center">
-          <div class="lg:col-10 md:col-9 mb-8 text-center">
-            <p class="mb-2 text-text-dark font-extralight">
-              {{ .content | markdownify }}
-            </p>
-            <h1 class="text-h3 lg:text-h1">
-              {{ .title | markdownify }}
-            </h1>
-
-            <div class="mt-18! flex gap-5 flex-wrap justify-center">
+        <div class="hero-text">
+          <h1 class="hero-name">{{ .title | markdownify }}</h1>
+          <p class="hero-email">{{ .content | markdownify }}</p>
+          {{ with .roles }}
+            <ul class="hero-roles">
+              {{ range . }}<li>{{ . }}</li>{{ end }}
+            </ul>
+          {{ end }}
+          <div>
+            <div class="mt-10 flex gap-5 flex-wrap">
               {{ with .button_secondary }}
                 {{ if .enable }}
                   <a
@@ -70,12 +70,12 @@
               id="Path_1"
               data-name="Path 1"
               d="M16.317,32.634a.5.5,0,0,1-.5-.5V.5a.5.5,0,0,1,1,0V32.134A.5.5,0,0,1,16.317,32.634Z"
-              fill="#00113e" />
+              fill="#f0f1ea" />
             <path
               id="Path_2"
               data-name="Path 2"
               d="M16.315,32.634h0a.5.5,0,0,1-.354-.146L3.428,19.951a.5.5,0,0,1,.707-.707L16.314,31.427,28.5,19.244a.5.5,0,1,1,.707.707L16.668,32.487A.5.5,0,0,1,16.315,32.634Z"
-              fill="#00113e" />
+              fill="#f0f1ea" />
             </g>
           </svg>
       </button>
@@ -147,6 +147,9 @@
         "Dir" (.dir | default "portfolio")
         "Title" .title
         "Description" .description
+        "Cols" .cols
+        "Gap" .gap
+        "Layout" .layout
       ) }}
     {{ end }}
   {{ end }}

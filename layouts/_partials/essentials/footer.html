@@ -34,9 +34,13 @@
             {{ if not .Title }}
               <li
                 class="mb-3 last:mb-0 text-text-light text-wrap">
-                <a class="hover:underline" href="{{ .URL | relLangURL }}" target="_blank">
+                {{ if .URL }}
+                  <a class="hover:underline" href="{{ .URL | relLangURL }}" target="_blank">
+                    {{ .Name }}
+                  </a>
+                {{ else }}
                   {{ .Name }}
-                </a>
+                {{ end }}
               </li>
             {{ end }}
           {{ end }}
